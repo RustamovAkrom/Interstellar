@@ -86,16 +86,21 @@ export default class SimulationRenderer {
       new Vector4(position.x, position.y, position.z, radius)
 
     let pending = 0
+    let total = 0
     const textureLoader = new TextureLoader()
+    const loaded = () => {
+      pending--
+      this.onProgress?.(total - pending, total)
+      if (pending === 0) {
+        this.onTexturesLoaded?.()
+      }
+    }
     const load = path => {
       pending++
+      total++
       return textureLoader.load(
         path,
-        () => {
-          if (--pending === 0) {
-            this.onTexturesLoaded?.()
-          }
-        },
+        loaded,
         undefined,
         () => this.onTextureError?.(path)
       )
@@ -132,12 +137,11 @@ export default class SimulationRenderer {
     }
 
     pending++
+    total++
     loadMapArray(config.maps).then(
       texture => {
         this.uniforms.texMaps.value = texture
-        if (--pending === 0) {
-          this.onTexturesLoaded?.()
-        }
+        loaded()
       },
       path => this.onTextureError?.(path)
     )

@@ -14,7 +14,7 @@ export const config = {
     // Ring definition - xyz is normal going through ring. Its magnitude determines inner radius.
     // w component determines outer radius
     disk: new Vector4(-12, 12, 6, 150.0),
-    diskTexture: 'assets/accretion_disk.png'
+    diskTexture: 'assets/accretion_disk.webp'
   },
 
   saturn: {
@@ -37,7 +37,7 @@ export const config = {
     'sun', 'mercury', 'venus_atmosphere', 'earth_daymap', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune',
     'earth_nightmap', 'earth_clouds'
   ].map(name => `assets/textures/2k_${name}.jpg`),
-  galaxy2: { texture: 'assets/galaxy2.png' }
+  galaxy2: { texture: 'assets/galaxy2.webp' }
 }
 
 export const teleportTargets = [

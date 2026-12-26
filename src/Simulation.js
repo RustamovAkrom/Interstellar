@@ -62,6 +62,10 @@ export default class Simulation {
       this.ui.removeLoadingScreen()
       this.ready = true
     }
+    this.renderer.onProgress = (done, total) => {
+      const loading = document.getElementById('loading')
+      if (loading) loading.textContent = `Загрузка… ${Math.round(done / total * 100)}%`
+    }
     this.renderer.onTextureError = path => this.ui.showLoadError(path)
 
     this.container = document.getElementById('container')
